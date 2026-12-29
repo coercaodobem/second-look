@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Watch Second Look check contest prizes, recover after a process kill, and catch an unsupported model claim."
+  />
+  <title>Second Look · Check the prize before you build</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f4ef;
+      color: #122f31;
+      margin: 0 auto;
+      width: min(100% - 38px, 1000px);
+      font:
+        18px/1.5 system-ui,
+        sans-serif;
+    }
+    nav,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    nav {
+      border-bottom: 1px solid #b3c8be;
+    }
+    nav b {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 21px;
+    }
+    i,
+    i:after {
+      display: block;
+      width: 22px;
+      height: 22px;
+      border: 3px solid #096f59;
+      border-radius: 50%;
+    }
+    i:after {
+      content: '';
+      margin: -3px 0 0 8px;
+      box-sizing: border-box;
+    }
+    a {
+      color: #08634d;
+      text-underline-offset: 4px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.06;
+      letter-spacing: -0.05em;
+      margin: 36px 0 16px;
+    }
+    p {
+      max-width: 750px;
+      margin: 0 0 24px;
+      color: #3c5858;
+    }
+    video {
+      display: block;
+      aspect-ratio: 16/9;
+      width: 100%;
+      background: #122f31;
+      border-radius: 14px;
+      box-shadow: 0 10px 22px #14363315;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin: 34px 0 12px;
+    }
+    article {
+      border-top: 2px solid #096f59;
+      padding-top: 17px;
+    }
+    article b {
+      display: block;
+      margin-bottom: 7px;
+    }
+    footer {
+      border-top: 1px solid #b3c8be;
+      font-size: 15px;
+    }
+    small {
+      display: block;
+      margin: 14px 0;
+      color: #466264;
+    }
+    @media (max-width: 620px) {
+      section {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      nav {
+        font-size: 15px;
+      }
+      body {
+        font-size: 17px;
+      }
+    }
+  </style>
+  <nav>
+    <b><i></i>Second Look</b
+    ><a href="https://github.com/coercaodobem/second-look">Code &amp; tests ↗</a>
+  </nav>
+  <main>
+    <h1>What can one entrant win?</h1>
+    <p>
+      A $250 pool can mean $50 for first place. Watch a local agent check the prize breakdown and
+      flag what you would have to share to enter.
+    </p>
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      poster="poster.jpg"
+      src="demo.mp4"
+      aria-label="Second Look demonstration with English text"
+    >
+      <a href="demo.mp4">Open the video</a>
+    </video>
+    <small
+      >Recorded on 29 December 2026 · English captions · No audio ·
+      <a href="demo.mp4" download>Download MP4</a></small
+    >
+    <section>
+      <article>
+        <b>Try stopping the worker</b>
+        <p>
+          The recording shows two public listings, a forced interruption and a restart without new
+          input. Submitting the same requests again reuses both reports.
+        </p>
+      </article>
+      <article>
+        <b>Check the agent’s evidence</b>
+        <p>
+          Inspect the
+          <a href="https://make.fun/api/competitions/desk-sharpe-climb-20261224/requirements"
+            >Sharpe Climb</a
+          >
+          and
+          <a href="https://make.fun/api/competitions/best-curling-game-20261228-2125/requirements"
+            >curling game</a
+          >
+          requirements. The closing example shows a model mistake from an earlier run. Neither
+          contest was entered by this tool.
+        </p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    Property · Future AGI Hacks
+    <a href="https://github.com/coercaodobem/second-look#local-run">Run it locally ↗</a>
+  </footer>
+</html>

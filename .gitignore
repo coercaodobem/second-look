@@ -1,0 +1,8 @@
+node_modules/
+.secondlook/
+.omega/
+.config/
+.local/
+.cache/
+.env*
+__pycache__/

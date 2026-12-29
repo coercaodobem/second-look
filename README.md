@@ -1,0 +1,37 @@
+# Second Look
+
+[Watch the captioned demo](https://coercaodobem.github.io/second-look/) · [Direct MP4](docs/demo.mp4)
+
+Which contest warrants a closer look before I spend a day building for it? Second Look reconciles make.fun listings with their public requirements. It distinguishes first prize from total prize money, checks every prize band, and flags entry conditions before a person signs anything.
+
+## Local run
+
+Use Node.js 22.18 or later and a running local Ollama installation with llama3.2:3b. No hosted model key is needed. The two source calls for each competition require internet access.
+
+    npm ci --ignore-scripts
+    npm test
+    node run.mjs desk-sharpe-climb-20261224 best-curling-game-20261228-2125
+
+Use currently open make.fun competition slugs in place of expired examples. Read the reports under .secondlook. Only the two public make.fun JSON endpoints are queried for each slug. Omega sends the local model a list of verified conditions without raw posts, usernames or wallet details.
+
+## Recovery
+
+Interrupt the process after both jobs say queued. After three seconds run node run.mjs with no arguments in the same directory, under the same OS account. Omega reclaims stale work and keeps completed jobs. Repeating the original command fetches fresh sources and reuses identical decisions. Keep the local Omega key and store private. A process killed before queueing a slug requires repeating the original command.
+
+## Limits
+
+A report is a timestamped review, never permission to sign or spend. Check the current rules again before acting. The sponsor's API reports funding. This tool does not check the chain independently. A conflict stops the source check. The model ranks concerns, with deterministic rules enforcing privacy, cost and expiry priority. Only a limited USDC contest format is supported. No entries, messages or payments are submitted.
+
+An unknown or conflicting source produces an unverified notice and exit code 2, while the remaining requests continue. Exit code 1 signals a worker problem. A recovery does not refresh the original observations. Supply the slugs again to check for new facts.
+
+For a destructive **worker-only** recovery test, use a fresh copy without a .secondlook directory. Run `python3 interrupt.py` there. This starts its own CLI child, waits for Omega to report active work, stops only that child and checks recovery and deduplication on live public inputs. Keep the same launch directory for recovery. The local test suite uses synthetic data without a network or a running model.
+
+## Future AGI Hacks
+
+Problem 05, research and knowledge work. Track 01, best agent for a real job. The recurring user is Property, which checks paid opportunities for a solo operator. The operator needs to reconcile listings, prize splits, login conditions and data-sharing rules. The deliverable is a review report, never a transaction or entry.
+
+Node.js reads an allowlisted pair of public endpoints per competition. The verifier reconciles amounts in integer units and rejects conflicting terms. Future AGI Omega manages durable jobs, claims, recovery and local inference. Ollama ranks applicable conditions. The deterministic check retains the safer source-backed outcome on disagreement. Identical evidence, prompts and model IDs share a queue key. Reports include both source URLs and an evidence digest.
+
+The video shows a recorded local CLI run through a separate display for legibility. The interruption and replay are real. The example of an unsupported model label comes from a previous run. In two repeat runs the same model gave different answers. See test/facts.test.mjs for how the verifier handles a fabricated fee, conflicting prize bands, stale decisions and unreachable events.
+
+This project was built during the event with OpenAI Codex. The Property project predates December 15. Its separate opportunity tracker inspired this use case. Its private code, account data and credentials are excluded. Second Look uses a new public contest adapter and a standalone Omega workflow. The two demo competitions are historical examples and their status can change.
