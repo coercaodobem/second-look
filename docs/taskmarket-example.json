@@ -1,0 +1,20 @@
+{
+  "slug": "taskmarket-0x5e8c02b7cebe92c0519fba26c2c6e68e17ad20e82708af5bfe53b99c4c53177d",
+  "sources": [
+    "https://api.taskmarket.dev/api/tasks/0x5e8c02b7cebe92c0519fba26c2c6e68e17ad20e82708af5bfe53b99c4c53177d"
+  ],
+  "deadline": "2027-01-01T22:49:46.000Z",
+  "chainId": 4217,
+  "declaredAsset": "OUSD",
+  "declaredNetAtomic": "1000000",
+  "mode": "bounty",
+  "flags": [
+    "identity_review",
+    "payment_review"
+  ],
+  "evidenceHash": "efbbbfbfa6b99087af265ed9e36993f9b83fcf353785660645415e018cfee7a2",
+  "note": "Listing terms only. Recipient eligibility, individual prize share and on-chain funding are not verified.",
+  "observed_utc": "2026-12-30T02:31:39.037664+00:00",
+  "workflow": "Omega with local llama3.2:3b; identity_review agreed",
+  "limits": "One observed task. No general accuracy estimate or funding proof."
+}
