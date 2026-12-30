@@ -35,3 +35,9 @@ Node.js reads an allowlisted pair of public endpoints per competition. The verif
 The video shows a recorded local CLI run through a separate display for legibility. The interruption and replay are real. The example of an unsupported model label comes from a previous run. In two repeat runs the same model gave different answers. See test/facts.test.mjs for how the verifier handles a fabricated fee, conflicting prize bands, stale decisions and unreachable events.
 
 This project was built during the event with OpenAI Codex. The Property project predates December 15. Its separate opportunity tracker inspired this use case. Its private code, account data and credentials are excluded. Second Look uses a new public contest adapter and a standalone Omega workflow. The two demo competitions are historical examples and their status can change.
+
+## Taskmarket listing checks
+
+The same durable workflow accepts taskmarket: followed by a public task's full 0x-prefixed ID. You can inspect terms without a model or job queue using node taskmarket.mjs followed by that ID. The reader uses only the public task endpoint. It does not import a wallet, sign, submit, accept work or buy access.
+
+The adapter flags expired or unavailable listings, account verification, deposits and proposal or bidding processes. A payment review is always required. Its amount is the listing's declared net budget in atomic units, not a verified individual award, payment or USDC conversion. Tempo uses the OUSD label. Private or incomplete listings fail validation. Listing descriptions, usernames and wallets are not sent to the model. A live public Tempo task was checked through Omega with the local llama3.2:3b model. The identity verification gate was retained. This single run does not establish general accuracy or payment availability.

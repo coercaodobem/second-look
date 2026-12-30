@@ -6,6 +6,10 @@ export function brief(facts) {
     ['fee_review', 'Entry costs money or the fee is unclear.'],
     ['session_required', 'The organizer requires a session log.'],
     ['signature_review', 'The entrant has to sign an entry.'],
+    ['identity_review', 'The listing requires identity or account verification.'],
+    ['deposit_review', 'The listing requires a stake; do not deposit automatically.'],
+    ['proposal_review', 'This is a proposal or bidding process, not an awarded contract.'],
+    ['payment_review', 'Only listing terms are checked. Verify funding, individual award and access before working.'],
     ['review_rules', 'Manual review of remaining conditions is required.'],
   ];
   const active = rows.filter(([code]) => gates.includes(code));

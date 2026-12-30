@@ -1,11 +1,17 @@
 import { endpoints, inspect, read } from './facts.mjs';
+import {taskURL,inspectTask}from './taskmarket.mjs';
 export async function collect(slugs, accept, fetchDoc = read) {
   const issues = [];
   for (const slug of new Set(slugs)) {
     let facts;
     try {
-      const [detail, terms] = await Promise.all(endpoints(slug).map(fetchDoc));
-      facts = inspect(slug, detail, terms);
+      if(slug.startsWith('taskmarket:')){
+        const id=slug.slice('taskmarket:'.length);
+        facts=inspectTask(id,await fetchDoc(taskURL(id)));
+      }else{
+        const [detail, terms] = await Promise.all(endpoints(slug).map(fetchDoc));
+        facts = inspect(slug, detail, terms);
+      }
     } catch (error) {
       const label = /^[a-z0-9][a-z0-9-]{0,134}$/.test(slug) ? slug : 'invalid identifier';
       const reason =
