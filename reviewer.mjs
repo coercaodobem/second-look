@@ -6,6 +6,7 @@ export function brief(facts) {
     ['fee_review', 'Entry costs money or the fee is unclear.'],
     ['session_required', 'The organizer requires a session log.'],
     ['signature_review', 'The entrant has to sign an entry.'],
+    ['phase_review', 'The final submission window is unavailable. Confirm the current task phase.'],
     ['identity_review', 'The listing requires identity or account verification.'],
     ['deposit_review', 'The listing requires a stake; do not deposit automatically.'],
     ['proposal_review', 'This is a proposal or bidding process, not an awarded contract.'],

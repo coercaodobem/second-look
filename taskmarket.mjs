@@ -12,13 +12,20 @@ export function inspectTask(id,data,now=Date.now()){
  if(!Array.isArray(d.verifiedBy)||d.verifiedBy.some(x=>typeof x!=='string')||!Array.isArray(d.identity)
     ||d.identity.some(x=>typeof x!=='string')||typeof d.stakeRequired!=='boolean'
     ||typeof d.submissionWindowOpen!=='boolean'||!/^\d+$/.test(d.netReward)||typeof d.netReward!=='string')throw Error('Ambiguous terms');
+ let deadline=d.expiryTime;
+ if(['pitch','bid','auction'].includes(d.mode)){
+  const phaseEnd=d.mode==='pitch'?d.pitchDeadline:d.bidDeadline;
+  if(typeof phaseEnd!=='string'||!Number.isFinite(Date.parse(phaseEnd)))throw Error('Unknown phase deadline');
+  if(Date.parse(phaseEnd)<Date.parse(deadline))deadline=phaseEnd;
+ }
  const flags=[];
- if(d.status!=='open'||Date.parse(d.expiryTime)<=now||d.submissionWindowOpen!==true||d.claimedBy)flags.push('closed');
+ if(d.status!=='open'||Date.parse(deadline)<=now||d.claimedBy)flags.push('closed');
+ if(d.mode==='bounty'&&d.submissionWindowOpen!==true)flags.push('phase_review');
  if(d.verifiedBy.length||d.identity.length)flags.push('identity_review');
  if(d.stakeRequired)flags.push('deposit_review');
  if(['pitch','bid','auction'].includes(d.mode))flags.push('proposal_review');
  flags.push('payment_review');
- return {slug:'taskmarket-'+id,sources:[source],deadline:d.expiryTime,
+ return {slug:'taskmarket-'+id,sources:[source],deadline,
    chainId:d.chainId,declaredAsset:d.chainId===8453?'USDC':'OUSD',
    declaredNetAtomic:d.netReward,mode:d.mode,flags,evidenceHash:hash(d),
    note:'Listing terms only. Recipient eligibility, individual prize share and on-chain funding are not verified.'};

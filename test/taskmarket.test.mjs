@@ -9,7 +9,7 @@ test('never promotes a listing to proof of funding',()=>{
  assert.match(brief(x),/funding/);assert.equal(x.declaredNetAtomic,'1000000');assert.equal(x.sources[0],taskURL(id));
 });
 test('gate priority and no listing text in prompt',()=>{
- const d={...fixture(),verifiedBy:['tap:identity:verified'],stakeRequired:true,mode:'bid',description:'PRIVATE TEXT'};
+ const d={...fixture(),verifiedBy:['tap:identity:verified'],stakeRequired:true,mode:'bid',bidDeadline:'2027-01-01T00:00:00Z',description:'PRIVATE TEXT'};
  let x=inspectTask(id,d,now);assert.equal(decide(x,'identity_review',now).decision,'identity_review');
  assert.ok(!brief(x).includes(d.description));
  x=inspectTask(id,d,Date.parse(d.expiryTime));assert.equal(x.flags[0],'closed');
@@ -28,4 +28,18 @@ test('collector routes Taskmarket without contacting make.fun',async()=>{
  const {collect}=await import('../batch.mjs');let calls=0,seen=[];
  const issues=await collect(['taskmarket:'+id],async x=>seen.push(x),async url=>{calls++;assert.equal(url,taskURL(id));return fixture();});
  assert.equal(calls,1);assert.equal(issues.length,0);assert.equal(seen[0].flags[0],'payment_review');
+});
+
+test('a future pitch phase is not closed by its final-file window',()=>{
+ const d={...fixture(),mode:'pitch',pitchDeadline:'2026-12-31T00:00:00Z',submissionWindowOpen:false};
+ let x=inspectTask(id,d,now);
+ assert.deepEqual(x.flags,['proposal_review','payment_review']);
+ assert.equal(x.deadline,d.pitchDeadline);
+ x=inspectTask(id,d,Date.parse(d.pitchDeadline));assert.equal(x.flags[0],'closed');
+ assert.throws(()=>inspectTask(id,{...d,pitchDeadline:null},now));
+});
+test('a disabled bounty file window asks for phase review',()=>{
+ const x=inspectTask(id,{...fixture(),submissionWindowOpen:false},now);
+ assert.deepEqual(x.flags,['phase_review','payment_review']);
+ assert.match(brief(x),/current task phase/);
 });
