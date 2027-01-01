@@ -1,5 +1,6 @@
 // The optional progress callback observes persisted work, never the agent input.
 export async function drain(controller, notify = () => {}) {
+  const until = Date.now() + 5000;
   for (;;) {
     const job = controller.dispatchNext({
       recoverStaleAfterMs: 2500,
@@ -18,7 +19,10 @@ export async function drain(controller, notify = () => {}) {
       }
     }, 80);
     try {
-      if (!(await job)) break;
+      if (!(await job)) {
+        if (!(await controller.store.list('running')).length || Date.now() >= until) break;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
     } finally {
       clearInterval(tick);
     }

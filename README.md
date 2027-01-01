@@ -16,7 +16,15 @@ Use currently open make.fun competition slugs in place of expired examples. Read
 
 ## Recovery
 
-Interrupt the process after both jobs say queued. After three seconds run node run.mjs with no arguments in the same directory, under the same OS account. Omega reclaims stale work and keeps completed jobs. Repeating the original command fetches fresh sources and reuses identical decisions. Keep the local Omega key and store private. A process killed before queueing a slug requires repeating the original command.
+Run one CLI process per working directory. The request is saved before the first fetch. Stop the process during collection or analysis, then immediately run `node run.mjs` with no arguments in the same directory and OS account. The collector skips acknowledged inputs and Omega reclaims stale work. A different request cannot replace unfinished work. A changed source may produce a new evidence ID. Repeating the original arguments fetches fresh evidence, including previously unavailable sources.
+
+Read **.secondlook/latest.json** after the command finishes. It lists only the current request, with sources, report paths, rejected inputs and pending IDs. Exit 2 means at least one input could not be verified. Exit 1 means unfinished work. Keep the local Omega key and store private. This checks process interruption, not disk loss or concurrent writers.
+
+## Judge walkthrough
+
+1. [Try the browser check](https://coercaodobem.github.io/second-look/#trial). Select “Safe to enter” and advance to the deadline. The same decision function used by the CLI corrects the answer. The browser uses synthetic data.
+2. Run `npm test` offline. The 24-case matrix combines four conditions, two times and three supplied labels. Eight agree and sixteen require a correction by construction. This measures rule behavior, not model accuracy.
+3. Run `python3 interrupt.py` from a fresh install. The harness kills the collector after one durable receipt, kills the restarted worker during inference, then resumes without inputs and replays the original request. On 1 January 2027 the example produced two reports, zero pending and two reused on replay. One event was closed and the other required a session log. Live terms can change.
 
 ## Limits
 
@@ -24,7 +32,7 @@ A report is a timestamped review, never permission to sign or spend. Check the c
 
 An unknown or conflicting source produces an unverified notice and exit code 2, while the remaining requests continue. Exit code 1 signals a worker problem. A recovery does not refresh the original observations. Supply the slugs again to check for new facts.
 
-For a destructive **worker-only** recovery test, use a fresh copy without a .secondlook directory. Run `python3 interrupt.py` there. This starts its own CLI child, waits for Omega to report active work, stops only that child and checks recovery and deduplication on live public inputs. Keep the same launch directory for recovery. The local test suite uses synthetic data without a network or a running model.
+For a **child-process** recovery test, use a fresh copy without a .secondlook directory. Run `python3 interrupt.py` there. This starts its own CLI child, waits for Omega to report active work, stops only that child and checks recovery and deduplication on live public inputs. Keep the same launch directory for recovery. The local test suite uses synthetic data without a network or a running model.
 
 ## Future AGI Hacks
 

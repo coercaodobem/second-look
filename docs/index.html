@@ -109,6 +109,49 @@
         font-size: 17px;
       }
     }
+    #trial {
+      margin: 34px 0;
+      padding: clamp(18px, 4vw, 40px);
+      border-radius: 18px;
+      background: #103a38;
+      color: #fff;
+    }
+    #trial h2 {
+      margin: 8px 0 10px;
+      line-height: 1.15;
+      font-size: clamp(26px, 4vw, 40px);
+    }
+    #trial label,
+    #trial output {
+      display: block;
+      margin-top: 14px;
+    }
+    #trial select {
+      font: inherit;
+      color: #103a38;
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+    }
+    #trial input {
+      accent-color: #36c299;
+      width: 19px;
+      height: 19px;
+      vertical-align: middle;
+    }
+    #trial output {
+      border-top: 1px solid #628e85;
+      padding-top: 18px;
+      color: #acefd1;
+      font-weight: 700;
+      font-size: 22px;
+    }
+    #trial p {
+      margin: 6px 0 14px;
+    }
+    #trial small {
+      color: #c8e4dc;
+    }
   </style>
   <nav>
     <b><i></i>Second Look</b
@@ -120,6 +163,7 @@
       A $250 pool can mean $50 for first place. Watch a local agent check the prize breakdown and
       flag what you would have to share to enter.
     </p>
+    <p><a href="#trial">Try the decision check ↓</a></p>
     <video
       controls
       playsinline
@@ -159,31 +203,66 @@
       </article>
     </section>
 
+    <div id="trial">
+      <small>INTERACTIVE EXAMPLE · 01</small>
+      <h2>Can a wrong answer get through?</h2>
+      <p>A contest asks for a signature. Change the evidence, then see what survives a restart.</p>
+      <label for="pick">Simulated model answer</label>
+      <select id="pick">
+        <option value="signature_review">Review the signature</option>
+        <option value="session_required">Review session privacy</option>
+        <option value="closed">Entry closed</option>
+        <option value="eligible">Safe to enter</option>
+      </select>
+      <label><input type="checkbox" id="log" checked /> A session log is required</label>
+      <label><input type="checkbox" id="closed" /> Resume at the deadline</label>
+      <output id="outcome" aria-live="polite"></output>
+      <p id="why"></p>
+      <small
+        >Synthetic inputs, same decision function as the CLI. The full Omega worker runs locally in
+        the video.</small
+      >
+    </div>
+    <script type="module" src="demo.mjs"></script>
     <h2>Read the conditions before you commit</h2>
-    <p>Second Look now reads public Taskmarket listings as well as make.fun contests.
-      It flags verification requirements, deposits, deadlines and proposal stages.
-      A listed budget still needs a separate funding and individual-award check.</p>
+    <p>
+      Second Look now reads public Taskmarket listings as well as make.fun contests. It flags
+      verification requirements, deposits, deadlines and proposal stages. A listed budget still
+      needs a separate funding and individual-award check.
+    </p>
     <section>
       <article>
         <b>A real Taskmarket check</b>
-        <p>On 30 December, the reader found a TAP verification requirement on a Tempo task.
-          The full Omega workflow and local model retained that gate.</p>
+        <p>
+          On 30 December, the reader found a TAP verification requirement on a Tempo task. The full
+          Omega workflow and local model retained that gate.
+        </p>
         <p><a href="taskmarket-example.json">Inspect the dated result ↗</a></p>
       </article>
       <article>
-        <b>25 automated tests</b>
-        <p>Tests cover inconsistent terms, invalid inputs, exact deadlines and the difference
-          between a proposal phase and the final delivery window.</p>
-        <p><a href="https://github.com/coercaodobem/second-look/tree/main/test">Read the tests ↗</a></p>
+        <b>30 automated tests</b>
+        <p>
+          Tests cover inconsistent terms, invalid inputs, exact deadlines and the difference between
+          a proposal phase and the final delivery window.
+        </p>
+        <p>
+          <a href="https://github.com/coercaodobem/second-look/tree/main/test">Read the tests ↗</a>
+        </p>
       </article>
     </section>
     <details>
       <summary>What this example establishes</summary>
-      <p>This is a successful check of one public task, not a measure of overall accuracy.
-        The tool does not sign, submit work, purchase access or verify on-chain funding.
-        It sends typed conditions to the local model, without the listing description or wallet data.</p>
+      <p>
+        This is a successful check of one public task, not a measure of overall accuracy. The tool
+        does not sign, submit work, purchase access or verify on-chain funding. It sends typed
+        conditions to the local model, without the listing description or wallet data.
+      </p>
     </details>
-    <p><a href="https://github.com/coercaodobem/second-look#taskmarket-listing-checks">Run a public task check locally ↗</a></p>
+    <p>
+      <a href="https://github.com/coercaodobem/second-look#taskmarket-listing-checks"
+        >Run a public task check locally ↗</a
+      >
+    </p>
   </main>
   <footer>
     Property · Future AGI Hacks

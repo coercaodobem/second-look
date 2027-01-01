@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import time
+
 
 ENV = {
     "HOME": str(Path.cwd()),
@@ -40,11 +40,24 @@ def verify(items):
         ["node", "run.mjs", *items], env=ENV, stdout=subprocess.PIPE, text=True
     ) as child:
         try:
-            for slug in items:
+            if not child.stdout.readline().startswith("Saved request:"):
+                raise RuntimeError("Missing durable request.")
+            for slug in items[:1]:
                 line = child.stdout.readline()
                 print(line, end="", flush=True)
                 if not line.startswith(slug + " queued "):
                     raise RuntimeError("Review source availability before testing recovery.")
+            child.kill()
+            print("Interrupted collection",child.wait())
+        finally:
+            if child.poll() is None:
+                child.kill()
+    with subprocess.Popen(["node","run.mjs"],env=ENV,stdout=subprocess.PIPE,text=True) as child:
+        try:
+            if "2 inputs, 1 already checked" not in child.stdout.readline():
+                raise RuntimeError("Missing collection checkpoint")
+            if not child.stdout.readline().startswith(items[1]+" queued "):
+                raise RuntimeError("Did not resume at the second input")
             if not child.stdout.readline().startswith("running "):
                 raise RuntimeError("No active work observed.")
             child.kill()
@@ -53,7 +66,7 @@ def verify(items):
             if child.poll() is None:
                 child.kill()
 
-    time.sleep(3)  # Omega's stale threshold is 2.5 seconds.
+
     run([])
     first = receipts()
     if len(first) != 2 or not any(x["recovered"] for x in first):

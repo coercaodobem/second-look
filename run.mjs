@@ -1,7 +1,7 @@
 import { drain } from './work.mjs';
-import { collect } from './batch.mjs';
+import { request, atomic } from './journal.mjs';
 import { brief, decide } from './reviewer.mjs';
-import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import {
   createOmega,
   createProviderFromModel,
@@ -24,23 +24,46 @@ const agent = {
   instructions:
     'You review contest eligibility. Answer with a single exact code from the supplied list. Do not include punctuation, markdown or explanations.',
 };
-const errors = await collect(process.argv.slice(2), async (facts) => {
-  const { slug } = facts;
-  const id = hash([model, agent.instructions, brief(facts), facts]);
-  const row = await ctl.submitIfAbsent(
-    agent,
-    { input: brief(facts) },
-    (rows) => rows.some((x) => x.metadata?.id === id),
-    { metadata: { id, facts } },
-  );
-  console.log(slug, row ? 'queued' : 'reused', id.slice(0, 10));
-});
+const batch = request(dir, process.argv.slice(2));
+const { state } = batch;
+console.log(
+  'Saved request:',
+  state.inputs.length,
+  'inputs,',
+  state.results.length,
+  'already checked',
+);
+let notice;
+await batch.ingest(
+  async (facts) => {
+    const { slug } = facts;
+    const id = hash([model, agent.instructions, brief(facts), facts]);
+    const row = await ctl.submitIfAbsent(
+      agent,
+      { input: brief(facts) },
+      (rows) => rows.some((x) => x.metadata?.id === id),
+      { metadata: { id, facts } },
+    );
+    notice = [slug, row ? 'queued' : 'reused', id.slice(0, 10)];
+    return id;
+  },
+  undefined,
+  () => {
+    if (notice) console.log(...notice);
+    notice = null;
+  },
+);
+const ids = new Set(state.results.filter((x) => x.id).map((x) => x.id));
+const errors = state.results.filter((x) => x.error).map((x) => x.error);
 for (const { label, reason } of errors) {
   console.error(label, 'unverified:', reason);
   process.exitCode = 2;
 }
 await drain(ctl, (id) => console.log('running', id));
+const pending = new Set(ids);
+const reports = [];
 for (const row of await store.list()) {
+  if (!ids.has(row.metadata?.id)) continue;
   const { id, facts } = row.metadata;
   if (row.status !== 'succeeded') {
     console.log(row.status, row.error?.slice(0, 140));
@@ -58,7 +81,40 @@ for (const row of await store.list()) {
     checkedAt: row.createdAt,
   };
   const file = dir + '/' + id + '.json';
-  writeFileSync(file + '.tmp', JSON.stringify(report, null, 2));
-  renameSync(file + '.tmp', file);
+  atomic(file, report);
+  pending.delete(id);
+  reports.push({
+    slug: facts.slug,
+    decision: verdict.decision,
+    flags: facts.flags,
+    deadline: facts.deadline,
+    report: id + '.json',
+    sources: facts.sources,
+  });
+  if (facts.poolUSDC)
+    console.log(
+      'First prize',
+      facts.firstUSDC,
+      'USDC of',
+      facts.poolUSDC,
+      'across',
+      facts.places,
+      'places',
+    );
   console.log(facts.slug, verdict.decision, report.modelAgreed ? 'agreed' : 'corrected');
 }
+
+atomic(dir + '/latest.json', { reports, errors, pending: [...pending] });
+if (pending.size) {
+  process.exitCode = 1;
+  console.error('Unfinished jobs:', pending.size);
+} else batch.finish();
+console.log(
+  'Current request:',
+  reports.length,
+  'verified,',
+  errors.length,
+  'unverified,',
+  pending.size,
+  'pending. See .secondlook/latest.json',
+);
