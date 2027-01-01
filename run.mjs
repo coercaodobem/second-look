@@ -72,6 +72,15 @@ for (const row of await store.list()) {
   }
   const pick = row.output?.content?.trim();
   const verdict = decide(facts, pick);
+  if (verdict.decision === 'unverified') {
+    errors.push({
+      label: 'saved review',
+      reason: 'Invalid saved conditions. Refresh source data.',
+    });
+    pending.delete(id);
+    if (!process.exitCode) process.exitCode = 2;
+    continue;
+  }
   const report = {
     recovered: row.checkpoints.some((c) => c.status === 'queued'),
     ...facts,

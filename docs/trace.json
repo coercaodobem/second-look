@@ -1,0 +1,41 @@
+[
+  {
+    "trace": "26aad96e391a2f16ed15696d3907884d",
+    "stage": "Persist request",
+    "elapsed_ms": 2204.57,
+    "data": {}
+  },
+  {
+    "trace": "26aad96e391a2f16ed15696d3907884d",
+    "stage": "Fetch, reconcile and queue",
+    "elapsed_ms": 677.97,
+    "data": {}
+  },
+  {
+    "trace": "26aad96e391a2f16ed15696d3907884d",
+    "stage": "Omega dispatch",
+    "elapsed_ms": 82.95,
+    "data": {}
+  },
+  {
+    "trace": "26aad96e391a2f16ed15696d3907884d",
+    "stage": "Local inference and verification",
+    "elapsed_ms": 567.63,
+    "data": {}
+  },
+  {
+    "trace": "26aad96e391a2f16ed15696d3907884d",
+    "stage": "Read back evidence",
+    "elapsed_ms": 63.83,
+    "data": {
+      "decision": "session_required",
+      "agreed": true
+    }
+  },
+  {
+    "trace": "26aad96e391a2f16ed15696d3907884d",
+    "stage": "Second Look",
+    "elapsed_ms": 3598.36,
+    "data": {}
+  }
+]

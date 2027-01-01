@@ -1,0 +1,56 @@
+[
+  {
+    "case": "Review fee",
+    "expected": "fee_review",
+    "actual": "fee_review",
+    "score": 1.0
+  },
+  {
+    "case": "Privacy before signature",
+    "expected": "session_required",
+    "actual": "session_required",
+    "score": 1.0
+  },
+  {
+    "case": "Exact expiry",
+    "expected": "closed",
+    "actual": "closed",
+    "score": 1.0
+  },
+  {
+    "case": "Identity check",
+    "expected": "identity_review",
+    "actual": "identity_review",
+    "score": 1.0
+  },
+  {
+    "case": "Wrongly closed",
+    "expected": "review_rules",
+    "actual": "review_rules",
+    "score": 1.0
+  },
+  {
+    "case": "Missing deadline",
+    "expected": "unverified",
+    "actual": "unverified",
+    "score": 1.0
+  },
+  {
+    "case": "Damaged deadline",
+    "expected": "unverified",
+    "actual": "unverified",
+    "score": 1.0
+  },
+  {
+    "case": "Unknown gate",
+    "expected": "unverified",
+    "actual": "unverified",
+    "score": 1.0
+  },
+  {
+    "case": "Missing gates",
+    "expected": "unverified",
+    "actual": "unverified",
+    "score": 1.0
+  }
+]

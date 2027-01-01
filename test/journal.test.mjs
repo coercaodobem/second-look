@@ -104,3 +104,21 @@ test('24 controlled decisions across deadlines and model errors', () => {
   }
   assert.equal(corrected, 16);
 });
+test('abstain when restored conditions are incomplete, even if the model agrees', () => {
+  const good = { deadline: '2030-01-01T00:00:00Z', flags: ['review_rules'] };
+  for (const delta of [
+    { deadline: undefined },
+    { deadline: 'bad' },
+    { flags: [] },
+    { flags: ['eligible'] },
+    { flags: ['review_rules', 'unknown'] },
+    { flags: null },
+  ]) {
+    assert.deepEqual(decide({ ...good, ...delta }, 'review_rules', 1), {
+      decision: 'unverified',
+      modelAgreed: false,
+    });
+  }
+  assert.equal(decide(good, {}, 1).modelAgreed, false);
+  assert.equal(decide(good, 'review_rules', NaN).decision, 'unverified');
+});

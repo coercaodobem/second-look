@@ -49,3 +49,20 @@ This project was built during the event with OpenAI Codex. The Property project 
 The same durable workflow accepts taskmarket: followed by a public task's full 0x-prefixed ID. You can inspect terms without a model or job queue using node taskmarket.mjs followed by that ID. The reader uses only the public task endpoint. It does not import a wallet, sign, submit, accept work or buy access.
 
 The adapter flags expired or unavailable listings, account verification, deposits and proposal or bidding processes. A payment review is always required. Its amount is the listing's declared net budget in atomic units, not a verified individual award, payment or USDC conversion. Tempo uses the OUSD label. Private or incomplete listings fail validation. Listing descriptions, usernames and wallets are not sent to the model. A live public Tempo task was checked through Omega with the local llama3.2:3b model. The identity verification gate was retained. This single run does not establish general accuracy or payment availability.
+
+## Future AGI evidence · 1 January 2027
+
+[Interactive evidence](https://coercaodobem.github.io/second-look/proof.html) · [Trace screenshot](docs/trace.png) · [Scores screenshot](docs/scores.png). The final 24 seconds of the demo show these results.
+
+The TraceAI Python SDK recorded one complete CLI review of best-curling-game-20261228-2125. Each child span measures a wall-clock interval between observed milestones, including startup and polling where applicable. The in-memory exporter keeps the run local. [Trace data](docs/trace.json) contains the shared trace ID, durations and outcome. The decision to review session disclosure was supported by the terms.
+
+The Agent Learning Kit exact-match evaluation exposed a gap in the decision function when given damaged restored facts directly. A missing deadline still produced signature_review. An unknown gate could become the verdict. Normal source parsing already rejects many malformed inputs. We now validate the restored deadline and every gate before ranking, abstain on invalid facts and exclude these from verified CLI reports. [Before](docs/before.json) 5/9, [after](docs/after.json) 9/9. The nine paired synthetic examples are regression checks used during development, not an estimate of model accuracy or unseen performance.
+
+From a full Git clone with the CLI prerequisites above and Python 3.13, run in a clean virtual environment:
+
+    pip install agent-learning-kit==0.3.9 fi-instrumentation-otel==1.5.3
+    python evidence/trace_run.py best-curling-game-20261228-2125
+    python evidence/evaluate.py --baseline
+    python evidence/evaluate.py
+
+The baseline loads the verifier from commit 9993f85. No model is used to score the labels. The trace needs a reachable public listing and local Ollama. Source terms, timing and model answers can change.
